@@ -2,3 +2,7 @@
 ![Home](Home.png)
 ![Home2](Hasiltambah.png)
 ![HalamanTambahSiswa](tambahsiswa.png)
+![edit](edit.png)
+![hapus](hapus.png)
+![Hasil Hapus](hasilhapus.png)
+![db](db.png)
