@@ -63,3 +63,18 @@ fun HomeScreen(
         )
     }
 }
+
+@Composable
+fun HomeStatus(
+    statusUiSiswa: StatusUiSiswa,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when (statusUiSiswa) {
+        is StatusUiSiswa.Loading -> OnLoading(modifier)
+        is StatusUiSiswa.Success -> ListSiswa(siswa = statusUiSiswa.siswa,
+            onItemClick = { retryAction() }, // Sesuai baris di foto
+            modifier = modifier.fillMaxSize())
+        is StatusUiSiswa.Error -> OnError(retryAction, modifier)
+    }
+}
