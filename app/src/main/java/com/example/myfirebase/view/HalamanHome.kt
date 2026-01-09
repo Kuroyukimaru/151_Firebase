@@ -34,12 +34,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myfirebase.viewmodel.HomeViewModel
+import com.example.myfirebase.viewmodel.PenyediaViewModel
 import com.example.myfirebase.R
 import com.example.myfirebase.modeldata.Siswa
 import com.example.myfirebase.view.route.DestinasiHome
-import com.example.myfirebase.viewmodel.HomeViewModel
 import com.example.myfirebase.viewmodel.StatusUiSiswa
-import com.example.myfirebase.viewmodel.PenyediaViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,14 +97,16 @@ fun HomeBody(
     ) {
         when (statusUiSiswa) {
             is StatusUiSiswa.Loading -> LoadingScreen()
-            is StatusUiSiswa.Success -> DaftarSiswa(
-                itemsSiswa = statusUiSiswa.siswa,
-                onSiswaClick = { it.id.toInt() }
-            )
-            is StatusUiSiswa.Error -> ErrorScreen(
-                retryAction = retryAction,
-                modifier = modifier.fillMaxSize()
-            )
+            is StatusUiSiswa.Success ->
+                DaftarSiswa(
+                    itemSiswa = statusUiSiswa.siswa,
+                    onSiswaClick = { onSiswaClick(it.id.toInt()) }
+                )
+            is StatusUiSiswa.Error ->
+                ErrorScreen(
+                    retryAction,
+                    modifier = modifier.fillMaxSize()
+                )
         }
     }
 }
@@ -140,12 +142,12 @@ fun ErrorScreen(
 
 @Composable
 fun DaftarSiswa(
-    itemsSiswa: List<Siswa>,
+    itemSiswa: List<Siswa>,
     onSiswaClick: (Siswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(modifier = Modifier) {
-        items(items = itemsSiswa, key = { it.id }) { person ->
+    LazyColumn(modifier = modifier) {
+        items(items = itemSiswa, key = { it.id }) { person ->
             ItemSiswa(
                 siswa = person,
                 modifier = Modifier
@@ -171,9 +173,7 @@ fun ItemSiswa(
                 dimensionResource(id = R.dimen.padding_small)
             )
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = siswa.nama,
                     style = MaterialTheme.typography.titleLarge

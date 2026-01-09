@@ -10,8 +10,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myfirebase.view.route.DestinasiEdit
 import com.example.myfirebase.viewmodel.EditViewModel
-import com.example.myfirebase.view.EntrySiswaBody
-import com.example.myfirebase.view.SiswaTopAppBar
 import com.example.myfirebase.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
 
@@ -22,7 +20,7 @@ fun EditSiswaScreen(
     onNavigateUp: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: EditViewModel = viewModel(factory = PenyediaViewModel.Factory)
-){
+) {
     Scaffold(
         topBar = {
             SiswaTopAppBar(

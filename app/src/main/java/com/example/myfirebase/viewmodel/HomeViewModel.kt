@@ -16,11 +16,16 @@ sealed interface StatusUiSiswa {
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositorySiswa: RepositorySiswa): ViewModel() {
+class HomeViewModel(
+    private val repositorySiswa: RepositorySiswa
+) : ViewModel() {
+
     var statusUiSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
-    init { loadSiswa() }
+    init {
+        loadSiswa()
+    }
 
     fun loadSiswa() {
         viewModelScope.launch {
